@@ -1,0 +1,42 @@
+plugins {
+    id 'maven-publish'
+}
+
+group = 'com.github.mba-developers'
+version = '1.015'
+
+task assemble {
+    doLast {
+        println "assemble task completed."
+    }
+}
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            groupId = 'com.github.mba-developers'
+            artifactId = 'shapeable-layout' 
+            version = '1.015'
+            artifact("shapeablelayout-1.015.aar")
+
+            pom.withXml {
+                def dependenciesNode = asNode().appendNode('dependencies')
+
+                def addDependency = { group, name, version ->
+                    def dependencyNode = dependenciesNode.appendNode('dependency')
+                    dependencyNode.appendNode('groupId', group)
+                    dependencyNode.appendNode('artifactId', name)
+                    dependencyNode.appendNode('version', version)
+                    dependencyNode.appendNode('scope', 'implementation')
+                }
+
+                // --- LIST YOUR DEPENDENCIES HERE ---
+                
+                // Android Core
+                addDependency('androidx.core', 'core-ktx', '1.12.0')
+                addDependency('androidx.appcompat', 'appcompat', '1.6.1')
+                addDependency('com.google.android.material', 'material', '1.11.0')
+            }
+        }
+    }
+}
